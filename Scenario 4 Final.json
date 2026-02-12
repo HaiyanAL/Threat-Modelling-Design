@@ -1,0 +1,1989 @@
+{
+  "version": "2.4.1",
+  "summary": {
+    "title": "Hospital IoT System for Patient Monitoring",
+    "owner": "Haiyan",
+    "description": "Threat model for a hospital IoT patient monitoring system hosted on Azure.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "New STRIDE diagram",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.4.1",
+        "cells": [
+          {
+            "position": {
+              "x": 79.9999999999934,
+              "y": 40.00000000000938
+            },
+            "size": {
+              "width": 1020,
+              "height": 750
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "8a01bb0d-4f1c-45dc-bdda-dc2025382f62",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Trust Boundary",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 130,
+              "y": 100
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Guest Wi-Fi\nNetwork"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a8ae3e54-7397-408e-87d6-0acb8156d7cf"
+                },
+                {
+                  "group": "right",
+                  "id": "0a6fc98c-807f-4b04-b0ae-856b17dba58c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "015c2554-fb98-4ffc-9b5f-9540ca110c3b"
+                },
+                {
+                  "group": "left",
+                  "id": "48a2fd84-434a-443f-99e0-5e51eceb3823"
+                }
+              ]
+            },
+            "id": "4f211641-4a24-450b-a028-73ce97d539ba",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Guest Wi-Fi\nNetwork",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTPS",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "c9cce587-c51e-4733-9225-0cd5d5eab3dc",
+                  "title": "Guest Wi-Fi Pivot Attack\t",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Attackers access internal hospital network via Guest Mi-Fi Network.\t\nTheft of patient data, potential device manipulation.\t",
+                  "mitigation": "M1030: Implement network segmentation (Separate guest and hospital networks strictly); M1049: Isolate critical endpoints.\t",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "HTTPS"
+            ],
+            "id": "cb9db1bf-e440-4d1b-8823-f0f9697f477b",
+            "source": {
+              "x": 243,
+              "y": 125
+            },
+            "target": {
+              "x": 380,
+              "y": 130
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Encrypted\n Upload",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              "Encrypted\n Upload"
+            ],
+            "id": "24efe9e4-e9e8-4c05-962c-96dbdd1a03af",
+            "source": {
+              "x": 494,
+              "y": 125
+            },
+            "target": {
+              "x": 660,
+              "y": 130
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "d31a7723-d7c6-455d-9fda-f919437d8b37",
+            "source": {
+              "x": 980,
+              "y": 170
+            },
+            "target": {
+              "x": 980,
+              "y": 280
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "cd8d89b6-10e5-479f-af7e-d313affa02be",
+            "source": {
+              "x": 762,
+              "y": 125
+            },
+            "target": {
+              "x": 920,
+              "y": 130
+            },
+            "vertices": [
+              {
+                "x": 870,
+                "y": 125
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "c22a9e23-6be2-4fd2-84bc-83075dc10bd6",
+            "source": {
+              "x": 980,
+              "y": 355
+            },
+            "target": {
+              "x": 980,
+              "y": 470
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "7a672264-b9e6-40aa-a75a-b177c23ce399",
+            "source": {
+              "x": 692,
+              "y": 185
+            },
+            "target": {
+              "cell": "9a6ec9d5-1162-4a53-965b-aa0b777ec153",
+              "port": "7f3cd294-732f-4af5-aff9-53378beaa938"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "ffd464ba-562f-4aa1-b14f-98318e4e90b2",
+            "source": {
+              "x": 698,
+              "y": 375
+            },
+            "target": {
+              "x": 710,
+              "y": 470
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Encrypt and\nUpload",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              "Encrypt and\nUpload"
+            ],
+            "id": "d9588c04-77e8-4088-a274-6f26df7b1f08",
+            "source": {
+              "x": 496,
+              "y": 315
+            },
+            "target": {
+              "cell": "9a6ec9d5-1162-4a53-965b-aa0b777ec153",
+              "port": "cdc89def-8e04-46d3-83dd-d7af419142ec"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              ""
+            ],
+            "id": "2b4a8044-6856-4ba2-9a10-735c1b627b6d",
+            "source": {
+              "x": 174,
+              "y": 160
+            },
+            "target": {
+              "x": 170,
+              "y": 260
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Potential \nLateral \nMovement",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              "Potential \nLateral \nMovement"
+            ],
+            "id": "d3762807-e27e-4c88-9c17-064641d81cd4",
+            "source": {
+              "x": 165,
+              "y": 315
+            },
+            "target": {
+              "x": 170,
+              "y": 420
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Wi-Fi",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              "Wi-Fi"
+            ],
+            "id": "0855eb32-d4b1-46c8-8db7-fd0e6ab3590c",
+            "source": {
+              "x": 220,
+              "y": 255
+            },
+            "target": {
+              "x": 390,
+              "y": 320
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Dashboard\nData Feed",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": []
+            },
+            "labels": [
+              "Dashboard\nData Feed"
+            ],
+            "id": "eb1eb6e3-09ec-4b93-be64-754d0322d75d",
+            "source": {
+              "cell": "ac06edf1-b336-4f19-912d-3fa70af95183",
+              "port": "48a2fd84-434a-443f-99e0-5e51eceb3823"
+            },
+            "target": {
+              "cell": "9a6ec9d5-1162-4a53-965b-aa0b777ec153",
+              "port": "5c8e2e33-32ad-468d-8a35-390d4719d5bc"
+            }
+          },
+          {
+            "position": {
+              "x": 350,
+              "y": 75
+            },
+            "size": {
+              "width": 170,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Patient \nIoT\nDevices"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "7f3cd294-732f-4af5-aff9-53378beaa938"
+                },
+                {
+                  "group": "right",
+                  "id": "5c8e2e33-32ad-468d-8a35-390d4719d5bc"
+                },
+                {
+                  "group": "bottom",
+                  "id": "7f87eaab-f941-4573-bc95-8e43e27e28fd"
+                },
+                {
+                  "group": "left",
+                  "id": "cdc89def-8e04-46d3-83dd-d7af419142ec"
+                }
+              ]
+            },
+            "id": "b8312e29-520f-43a5-9445-74d4cf0c58e0",
+            "zIndex": 11,
+            "data": {
+              "type": "tm.Process",
+              "name": "Patient \nIoT\nDevices",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "c10ea989-4677-4374-b5a9-68fb7a97018d",
+                  "title": "Default Credentials Exploitation\t",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Attackers use default IoT device credentials to hijack devices.\t\nUnauthorized device control, compromised patient vitals.",
+                  "mitigation": "M1042: Enforce secure credential policies (Change default passwords immediately on setup); M1027: Apply strong password rules.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "1bba9c0d-acf7-4b33-b8f3-c7ae77391238",
+                  "title": "Firmware Vulnerabilities\t",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Outdated firmware exploited to tamper device readings.\t\nManipulated patient vitals, compromised safety.\t",
+                  "mitigation": "M1003: Regularly update firmware (Schedule automated update checks); M1042: Use secure boot mechanisms.\t",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "tampering": 1,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 638,
+              "y": 60
+            },
+            "size": {
+              "width": 140,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "Azure Data\nLake\n(Anomaly\nDetection)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "7f3cd294-732f-4af5-aff9-53378beaa938"
+                },
+                {
+                  "group": "right",
+                  "id": "5c8e2e33-32ad-468d-8a35-390d4719d5bc"
+                },
+                {
+                  "group": "bottom",
+                  "id": "7f87eaab-f941-4573-bc95-8e43e27e28fd"
+                },
+                {
+                  "group": "left",
+                  "id": "cdc89def-8e04-46d3-83dd-d7af419142ec"
+                }
+              ]
+            },
+            "id": "a26e0c07-99c7-485b-8937-5ba54e0fefaa",
+            "zIndex": 12,
+            "data": {
+              "type": "tm.Process",
+              "name": "Azure Data\nLake\n(Anomaly\nDetection)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "bc89faad-7643-4c71-a38f-c4017ce400d1",
+                  "title": "Cloud ACL Misconfiguration\t",
+                  "status": "Mitigated",
+                  "severity": "Critical",
+                  "type": "Elevation of privilege",
+                  "description": "Misconfigured permissions allow unauthorized changes in Azure Data Lake.\t\nMalicious modification of health analytics and alerts.\t",
+                  "mitigation": "M1026: Tighten privileged account controls (Review ACLs periodically); M1042: Apply least privilege principles to cloud access.\t",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 1
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 910,
+              "y": 90
+            },
+            "size": {
+              "width": 140,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Doctor/Nurse\nDevices\n(Tablets/Workstation)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a8ae3e54-7397-408e-87d6-0acb8156d7cf"
+                },
+                {
+                  "group": "right",
+                  "id": "0a6fc98c-807f-4b04-b0ae-856b17dba58c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "015c2554-fb98-4ffc-9b5f-9540ca110c3b"
+                },
+                {
+                  "group": "left",
+                  "id": "48a2fd84-434a-443f-99e0-5e51eceb3823"
+                }
+              ]
+            },
+            "id": "8df63cfe-7234-404b-8114-12d7cd219a62",
+            "zIndex": 13,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Doctor/Nurse\nDevices\n(Tablets/Workstation)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 914,
+              "y": 275
+            },
+            "size": {
+              "width": 150,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Doctor/Nurse\nDevices\n(Tablets/Wokstations)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a8ae3e54-7397-408e-87d6-0acb8156d7cf"
+                },
+                {
+                  "group": "right",
+                  "id": "0a6fc98c-807f-4b04-b0ae-856b17dba58c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "015c2554-fb98-4ffc-9b5f-9540ca110c3b"
+                },
+                {
+                  "group": "left",
+                  "id": "48a2fd84-434a-443f-99e0-5e51eceb3823"
+                }
+              ]
+            },
+            "id": "ac06edf1-b336-4f19-912d-3fa70af95183",
+            "zIndex": 14,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Doctor/Nurse\nDevices\n(Tablets/Wokstations)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": [
+                {
+                  "id": "0a8c046b-2a69-4788-b8f8-524cdc7e8db0",
+                  "title": "Sparse Logs on Devices\t",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Insufficient logs make forensic investigation impossible.\t\nBreaches go undetected; lack of accountability.\t",
+                  "mitigation": "M1047: Enable detailed logging on all endpoints (Record login/logout, critical actions).\t",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "repudiation": 1
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 905,
+              "y": 463
+            },
+            "size": {
+              "width": 150,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "Doctor/Nurses\nDevices"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "a8ae3e54-7397-408e-87d6-0acb8156d7cf"
+                },
+                {
+                  "group": "right",
+                  "id": "0a6fc98c-807f-4b04-b0ae-856b17dba58c"
+                },
+                {
+                  "group": "bottom",
+                  "id": "015c2554-fb98-4ffc-9b5f-9540ca110c3b"
+                },
+                {
+                  "group": "left",
+                  "id": "48a2fd84-434a-443f-99e0-5e51eceb3823"
+                }
+              ]
+            },
+            "id": "37aa3174-5e9c-4f71-8913-b215e4a75cd0",
+            "zIndex": 15,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Doctor/Nurses\nDevices",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 643,
+              "y": 255
+            },
+            "size": {
+              "width": 130,
+              "height": 120
+            },
+            "attrs": {
+              "text": {
+                "text": "React\nDashboard\n(.Net Core\nBackend)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "7f3cd294-732f-4af5-aff9-53378beaa938"
+                },
+                {
+                  "group": "right",
+                  "id": "5c8e2e33-32ad-468d-8a35-390d4719d5bc"
+                },
+                {
+                  "group": "bottom",
+                  "id": "7f87eaab-f941-4573-bc95-8e43e27e28fd"
+                },
+                {
+                  "group": "left",
+                  "id": "cdc89def-8e04-46d3-83dd-d7af419142ec"
+                }
+              ]
+            },
+            "id": "9a6ec9d5-1162-4a53-965b-aa0b777ec153",
+            "zIndex": 16,
+            "data": {
+              "type": "tm.Process",
+              "name": "React\nDashboard\n(.Net Core\nBackend)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "3bf9d3a1-4234-4274-9264-9f2cc85464b8",
+                  "title": "Lack of Logging for API Access\t",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Insufficient audit trails allow malicious API actions to go undetected.\t\nUndetected malicious activities, compliance violations.\t",
+                  "mitigation": "M1047: Implement comprehensive audit logging (Record all API access, especially sensitive actions); M1039: Monitor cloud resources regularly.\t",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "cb9af5e8-db57-41af-9ae2-2dada121342e",
+                  "title": "API Role Bypass\t",
+                  "status": "Mitigated",
+                  "severity": "Critical",
+                  "type": "Elevation of privilege",
+                  "description": "API endpoints allow junior staff to escalate privileges.\t\nUnauthorized changes to patient medication schedules.\t",
+                  "mitigation": "M1026: Enforce strict role-based access control (RBAC); M1042: Apply least privilege principle to APIs.\t",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                },
+                {
+                  "id": "3c7a8dd2-c926-456c-8fe4-5bbf6284c8a0",
+                  "title": "Dashboard Crash Attack\t",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "Overloading React Dashboard to deny access to critical data.\t\nHospital-wide monitoring disruption.\t",
+                  "mitigation": "M1035: Use load balancing (Distribute dashboard load); M1037: Deploy dashboard redundancy (hot standby instances).\t",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 0,
+                "repudiation": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 1
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 648,
+              "y": 463
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Azure Data \n(Encrypted Storage)"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "1e4e79d1-e89f-440c-85a9-ee96133053c4"
+                },
+                {
+                  "group": "right",
+                  "id": "f39798da-5509-48a3-856f-60fe86c3ba18"
+                },
+                {
+                  "group": "bottom",
+                  "id": "afdb6d75-4ba7-47e9-a2ba-a69b331b827d"
+                },
+                {
+                  "group": "left",
+                  "id": "bff66bf6-d4c9-4f28-a1f9-04529548e29a"
+                }
+              ]
+            },
+            "id": "b75a7ba2-3b6c-4943-aff4-d6c19dd6c412",
+            "zIndex": 17,
+            "data": {
+              "type": "tm.Store",
+              "name": "Azure Data \n(Encrypted Storage)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": [
+                {
+                  "id": "0d1c4994-7f0b-4d2e-ac43-6f4310cb8cd5",
+                  "title": "Insecure Cloud Storage\t",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Unencrypted or misconfigured Azure Data exposes sensitive records.\t\nData breach impacting HIPAA compliance and patient trust.\t",
+                  "mitigation": "M1041: Encrypt sensitive data at rest (Use Azure encryption services); M1039: Regularly audit cloud configurations.\t",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 340,
+              "y": 260.00000000000006
+            },
+            "size": {
+              "width": 190,
+              "height": 120
+            },
+            "attrs": {
+              "text": {
+                "text": "Hospital\nGateway\n(Wi-Fi\nAggregator)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "7f3cd294-732f-4af5-aff9-53378beaa938"
+                },
+                {
+                  "group": "right",
+                  "id": "5c8e2e33-32ad-468d-8a35-390d4719d5bc"
+                },
+                {
+                  "group": "bottom",
+                  "id": "7f87eaab-f941-4573-bc95-8e43e27e28fd"
+                },
+                {
+                  "group": "left",
+                  "id": "cdc89def-8e04-46d3-83dd-d7af419142ec"
+                }
+              ]
+            },
+            "id": "8c6e8168-e502-4788-8430-6e482b734b58",
+            "zIndex": 18,
+            "data": {
+              "type": "tm.Process",
+              "name": "Hospital\nGateway\n(Wi-Fi\nAggregator)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": [
+                {
+                  "id": "a6cf1817-aecb-4821-9045-11913f449ea9",
+                  "title": "Data Tampering Over Wi-Fi\t",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Health data is altered between Hospital Gateway and cloud.\nInaccurate patient health records leading to wrong treatments.\t\t",
+                  "mitigation": "M1032: Encrypt data in transit (Use TLS/HTTPS for all communications); M1040: Segment Wi-Fi networks from sensitive systems.\t",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                },
+                {
+                  "id": "5f7fb095-d4f0-46a3-94a6-26211452310a",
+                  "title": "Denial of Service at Gateway\t",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "Flooding Hospital Gateway to disrupt uploads and monitoring.\t\nLoss of real-time monitoring, critical alert failures.\t",
+                  "mitigation": "M1035: Deploy DoS protection tools (Firewalls, rate limiting); M1037: Use redundant gateways for failover.\t",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 0,
+                "tampering": 1,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 1,
+                "elevationOfPrivilege": 0
+              }
+            }
+          },
+          {
+            "position": {
+              "x": 108,
+              "y": 255
+            },
+            "size": {
+              "width": 120,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Patient \nPlain-text\nCredentials"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "1e4e79d1-e89f-440c-85a9-ee96133053c4"
+                },
+                {
+                  "group": "right",
+                  "id": "f39798da-5509-48a3-856f-60fe86c3ba18"
+                },
+                {
+                  "group": "bottom",
+                  "id": "afdb6d75-4ba7-47e9-a2ba-a69b331b827d"
+                },
+                {
+                  "group": "left",
+                  "id": "bff66bf6-d4c9-4f28-a1f9-04529548e29a"
+                }
+              ]
+            },
+            "id": "dee23c91-481e-40cb-9192-4f946320edb5",
+            "zIndex": 19,
+            "data": {
+              "type": "tm.Store",
+              "name": "Patient \nPlain-text\nCredentials",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 290,
+              "y": 440
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Default IoT credentials\nNo IDS\nSparse audit logging\nFlat LAN\n(guest Wi-Fi pivot)\nFirmware update gaps\nRole-base access\nLoophole in API"
+              }
+            },
+            "visible": true,
+            "shape": "td-text-block",
+            "id": "af0983ec-a37f-4003-97db-e34ce3884418",
+            "zIndex": 20,
+            "data": {
+              "type": "tm.Text",
+              "name": "Default IoT credentials\nNo IDS\nSparse audit logging\nFlat LAN\n(guest Wi-Fi pivot)\nFirmware update gaps\nRole-base access\nLoophole in API",
+              "hasOpenThreats": false
+            }
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 12
+  }
+}
